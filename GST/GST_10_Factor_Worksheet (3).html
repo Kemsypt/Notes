@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Factor Worksheet</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #182d3a;
+  background: #eef4f5;
+  --ink: #182d3a;
+  --muted: #465d68;
+  --line: #ccdadd;
+  --accent: #146778;
+  --pale: #e9f4f5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #147991; outline-offset: 3px; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.banner, .shell { max-width: 1310px; margin: auto; }
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.6rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+h3 { font-size: 1rem; }
+.mark { color: #8a4260; font-size: .75rem; letter-spacing: .09em; font-weight: bold; margin-bottom: .25rem; }
+.shell { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 1.4rem; padding: 1.5rem 1.6rem; align-items: start; }
+nav, main { background: white; border: 1px solid var(--line); border-radius: 14px; }
+nav { position: sticky; top: 1rem; padding: .65rem; }
+.step { width: 100%; display: flex; align-items: center; text-align: left; gap: .55rem; border: 0; border-radius: 7px; background: transparent; color: var(--ink); padding: .55rem .45rem; font-size: .88rem; }
+.step:hover, .step[aria-current="step"] { background: var(--pale); }
+.step[aria-current="step"] { color: #0c5363; font-weight: bold; }
+.step-code { width: 2.65rem; flex: none; font-weight: bold; color: #0c5363; }
+.step-dot { margin-left: auto; width: .45rem; height: .45rem; border-radius: 50%; flex: none; }
+.step[data-entered="true"] .step-dot { background: #168078; }
+main { min-width: 0; }
+.panel { padding: clamp(1rem, 3.1vw, 2rem); }
+.kicker { color: var(--accent); font-weight: bold; font-size: .83rem; margin-bottom: .4rem; }
+.factor { margin: .75rem 0 1rem; font-size: 1.03rem; line-height: 1.5; white-space: pre-line; }
+.guide, .intro { padding: .9rem 1rem; margin: 1rem 0; border-radius: 8px; background: var(--pale); line-height: 1.45; }
+.guide p + p, .intro p + p { margin-top: .45rem; }
+.columns, .top-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.group { border: 1px solid var(--line); border-radius: 9px; padding: .95rem; min-width: 0; }
+.group h3 { margin-bottom: .65rem; }
+.checkbox { display: flex; gap: .55rem; align-items: flex-start; line-height: 1.4; margin: .72rem 0; cursor: pointer; font-size: .94rem; }
+.checkbox input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: .15rem 0 0; flex: none; }
+.established { background: var(--pale); width: fit-content; border-radius: 6px; padding: .58rem .8rem; font-weight: bold; }
+.field { display: block; margin-top: .8rem; font-size: .92rem; font-weight: bold; }
+.field input, textarea { display: block; width: 100%; margin-top: .42rem; color: var(--ink); padding: .6rem; border: 1px solid #8aa4aa; border-radius: 6px; font-weight: normal; background: white; }
+textarea { min-height: 7rem; resize: vertical; line-height: 1.45; }
+.help { margin: .42rem 0 .65rem; font-size: .88rem; color: var(--muted); }
+.help summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: bold;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  padding: .18rem .25rem;
+  border-radius: 4px;
+}
+.help summary:hover, .help[open] summary { background: var(--pale); }
+.help p {
+  background: var(--pale);
+  border-left: 3px solid var(--accent);
+  margin: .25rem 0 .45rem;
+  padding: .58rem .72rem;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.note, .lead, .status { font-size: .89rem; line-height: 1.45; color: var(--muted); }
+.note { margin: .75rem 0 0; }
+.status { margin-top: .85rem; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: .55rem; border-top: 1px solid var(--line); padding: .9rem clamp(1rem, 3.1vw, 2rem); }
+.button { border: 1px solid #859fa5; background: white; color: var(--ink); padding: .62rem .82rem; border-radius: 7px; font-weight: bold; min-height: 42px; }
+.button:hover { background: var(--pale); }
+.primary { border-color: var(--accent); background: var(--accent); color: white; }
+.primary:hover { background: #0c5363; }
+.button:disabled { opacity: .5; cursor: default; }
+.position { color: var(--muted); font-size: .88rem; text-align: center; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; padding: .85rem; gap: .75rem; }
+  .banner { padding: .85rem; }
+  nav { display: flex; flex-wrap: wrap; position: static; gap: .15rem; padding: .35rem; }
+  .step { width: auto; min-width: 2.6rem; justify-content: center; padding: .52rem; position: relative; }
+  .step-code { width: auto; }
+  .step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .step-dot { width: .35rem; height: .35rem; }
+}
+@media (max-width: 580px) {
+  .columns, .top-fields { grid-template-columns: 1fr; gap: .7rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="banner">
+    <div><p class="mark">OFFICIAL</p><h1>10 Factor Worksheet</h1></div>
+    <button class="button primary" type="button" id="download">Download .doc</button>
+  </div>
+</header>
+<div class="shell">
+  <nav id="steps" aria-label="Worksheet sections"></nav>
+  <main>
+    <form id="worksheet" autocomplete="off">
+      <div id="panel" class="panel"></div>
+      <div class="controls">
+        <button class="button" type="button" id="back">Back</button>
+        <span class="position" id="position"></span>
+        <button class="button" type="button" id="next">Next</button>
+      </div>
+    </form>
+  </main>
+</div>
+<script>
+const phone = 'Phone conversation with the taxpayer or their authorised representative recorded in Siebel';
+const profiling = 'Profiling completed and attached to Siebel case including documents';
+const siebel = 'Profiling notes recorded in Siebel';
+const support = 'Provide comments in evidence column to support the above';
+const outside = 'Provide comments supporting your facts/information which are not already recorded in Siebel.';
+
+const fields = [
+  ['entity', 'Entity Name'],
+  ['identifier', 'ABN / TFN'],
+  ['period', 'Tax Period'],
+  ['decisionDate', 'Date of Decision to retain']
+];
+
+const introduction = 'Section 8AAZLGA provides that in deciding whether to retain an amount which the Commissioner would have to refund under section 8AAZLF, the Commissioner must have regard to the following factors.';
+const alertText = 'You must consider every indicator or fact in your decision; no single factor is determinative.';
+
+const rows = [
+  {
+    id: 'A', short: 'Accuracy',
+    factor: 'The likely accuracy of the notified information',
+    guidance: [
+      'The Contemporising GST Risk Modelling (CGRM) risk rating indicates a likelihood that the information is not accurate.',
+      'For example, are sales, acquisitions and refunds reported appropriately for the industry?',
+      'Other indicators include the size of the refund relative to turnover lodgment patterns'
+    ],
+    lead: 'The notified information is likely to be inaccurate because:',
+    reasons: [
+      'The taxpayer has indicated that there are errors and a revision is necessary',
+      'The size of the refund claimed is not relative to the entity’s turnover',
+      'The refund varies from previous net amount patterns',
+      'GST treatment of sales/acquisitions are not consistent with industry norms',
+      'Multiple BAS lodged at one time may indicate inadequate record keeping',
+      'Other factors, please specify'
+    ],
+    evidence: [
+      phone + ' (reference to Siebel ID/Document ID)',
+      'Documents provided by the taxpayer or their authorised representative attached to the case in Siebel (Refer to Document ID)',
+      'Types of evidence that support the facts/information including Siebel notes, BAS analyser or equivalent'
+    ],
+    evidenceNote: 'Provide comments if required to support your facts / information which have not been recorded already in Siebel.'
+  },
+  {
+    id: 'B', short: 'Compliance behaviour',
+    factor: 'The likelihood that the notified information was affected by:\n(i) fraud or evasion; or\n(ii) intentional disregard; or\n(iii) recklessness',
+    guidance: [
+      'The compliance history of the taxpayer is relevant in considering this factor.',
+      'However, if there is limited compliance history you may not be able to determine behaviour.',
+      'The CGRM risk rating indicates a very high likelihood that the information was affected by fraud or evasion, intentional disregard or recklessness.'
+    ],
+    lead: 'The notified information is likely to be affected by one of these behaviours because:',
+    reasons: [
+      'Prior compliance behaviour/history',
+      'Suspected fraud group / controlling mind',
+      'Indicators of third party fraud',
+      'Previous no enterprise decision',
+      'Previous refund revised to nil',
+      'Unable to determine behaviour'
+    ],
+    evidence: ['Previous case notes', phone, 'Unable to contact client', profiling, 'Previous case ID and outcome'],
+    evidenceNote: 'Provide comments if required in evidence column to support the above.'
+  },
+  {
+    id: 'C', short: 'Financial impact',
+    factor: 'The impact of retaining the amount on the entity’s financial position',
+    guidance: ['To address this factor the taxpayer will need to show that retaining the refund is likely to impact their business viability.'],
+    reasons: [
+      'The taxpayer or their authorised representative has indicated that retaining the refund will impact their business viability',
+      'Have been unable to contact the taxpayer'
+    ],
+    evidence: [phone],
+    evidenceNote: 'Provide comments supporting your facts/information which are not already recorded in Siebel; other documents such as bank statements.'
+  },
+  {
+    id: 'D', short: 'Revenue protection',
+    factor: 'Whether retaining the amount is necessary for the protection of the revenue, including the likelihood that the Commissioner could recover any of the amount if the notified information were found to be incorrect after the amount had been refunded',
+    guidance: [
+      'The CGRM risk rating indicates the information is highly likely to be inaccurate and the taxpayer is not entitled to the money and there is significant risk to the Revenue by releasing the amount.',
+      'The likelihood of the Commissioner being able to recover the amount after it being refunded should also be considered.',
+      'Consider the size of the refund compared to turnover and whether the taxpayer is financially able to fund acquisitions',
+      'Does taxpayer have Debt issues'
+    ],
+    lead: 'The notified information is likely to be inaccurate:',
+    reasons: [
+      'Recovery may be difficult',
+      'Refund is incorrect',
+      'Existing debts which would make recovery difficult',
+      'Recovery may be difficult as newly established entity and funding may not be established',
+      'The taxpayer has third party debts that would make recovery difficult'
+    ],
+    evidence: [phone, profiling, 'Entity is new with no sales and funding has not yet been established'],
+    evidenceNote: outside
+  },
+  {
+    id: 'E', short: 'Complexity',
+    factor: 'Any complexity that would be involved in verifying the notified information.',
+    guidance: [
+      'Entity structure and arrangements with other related taxpayers maybe relevant.',
+      'Technical complexity of the transaction may also be relevant'
+    ],
+    reasons: [
+      'No Complexities',
+      'Complex structure - need to establish the relationships between parties to determine whether the refund is correct',
+      'Complex technical issues to consider and determine whether the refund is correct'
+    ],
+    evidence: [siebel, 'Information provided by the taxpayer or their authorised representative attached or recorded in Siebel']
+  },
+  {
+    id: 'F', short: 'Time already retained',
+    factor: 'The time for which the Commissioner has already retained the amount',
+    guidance: ['In most cases the 30 day notification period has not elapsed, in these circumstances we only need to record the days since lodgment.'],
+    value: 'Days since lodgment'
+  },
+  {
+    id: 'G', short: 'Verification completed',
+    factor: 'What the Commissioner has already done to verify the notified information',
+    guidance: [
+      'The CGRM risk rating indicates a high likelihood that the notified information is incorrect.',
+      'The material already reviewed takes into account the information the ATO holds in relation to the taxpayer indicates that there is a high risk that the notified information is incorrect.'
+    ],
+    reasons: [
+      'The information already reviewed',
+      'Compliance history including previous audits undertaken, behaviours shown and audit outcomes',
+      'Example of previous compliance behaviour'
+    ],
+    reasonNote: 'Summarise in evidence column your activities undertaken in dot points if not already documented in Siebel.',
+    evidenceNote: 'Summarise in dot points your activities undertaken if not already recorded in Siebel.'
+  },
+  {
+    id: 'H', short: 'Assessment readiness',
+    factor: 'Whether the Commissioner has enough information to make an assessment relating to the amount (including information obtained from making further requests for information)',
+    guidance: [
+      'Based on the information currently available can you make an assessment?',
+      'If no, state reasons why and what information is still required.'
+    ],
+    reasons: ['Unable to make an assessment as insufficient information has been provided'],
+    evidence: ['Requested information has not been provided'],
+    reasonNote: support
+  },
+  {
+    id: 'I', short: 'Consistency',
+    factor: 'The extent to which the notified information is consistent with information that the entity previously provided',
+    guidance: [
+      'How does the information in tax periods compare to each other? Detail any trends.',
+      'Are there any labels that have been reported that were not previously reported?',
+      'Should there be labels reported that have not been?'
+    ],
+    reasons: ['Information reported is inconsistent with previous tax periods'],
+    evidence: ['Inconsistent comparison between IT and BAS', 'Consistent refunds with no sales', 'BAS analyser', siebel],
+    reasonNote: support,
+    evidenceNote: outside
+  },
+  {
+    id: 'J', short: 'Other relevant matters',
+    factor: 'Any other relevant matter',
+    guidance: ['Document any other information that is relevant that has not been covered above.'],
+    evidenceNote: outside
+  },
+  {
+    id: 'RBA', short: 'RBA surplus', closing: true,
+    factor: 'RBA Surplus',
+    guidance: ['Note that any BAS in ‘received’ status will not have posted to the RBA. You will need to calculate the RBA surplus to take into account BAS in received status.'],
+    reasons: ['RBA Surplus as calculated'],
+    value: 'RBA Surplus amount (AUD)'
+  },
+  {
+    id: 'RET', short: 'Recommend retention', closing: true,
+    factor: 'Recommend Retention',
+    guidance: ['Note that any BAS in ‘received’ status will not have posted to the RBA, you will need to add the BAS amount to the RBA to determine whether the RBA will be in surplus. If the RBA is not in surplus s8AAZLGA does not apply.'],
+    reasons: ['Based on the above information it is recommended that the RBA Surplus is retained']
+  }
+];
+
+</script>
+<script>
+const topTips = {
+  entity: 'Copy the full entity name from the case and check the spelling. The Word filename uses the name entered here.',
+  identifier: 'Copy the identifier for the audited entity and check the digits. The training example used the ABN where suitable to avoid recording a TFN unnecessarily.',
+  period: 'Use the BAS period or exact date range covered by the worksheet. Include relevant payable and refundable periods when both form part of the scope.',
+  decisionDate: 'Enter the actual retention decision date when confirmed. If the decision is pending, leave this field blank and record any proposed date in the recommendation.'
+};
+
+const factorTips = {
+  A: {
+    reasons: 'Compare refunds, sales, 1A, 1B and lodgment patterns. Multiple BAS lodged together, a refund increase or nil 1A may warrant checking. Consider explanations such as GST-free sales or a one-off purchase.',
+    evidence: 'Reference the BAS analyser, profiling notes or received records. If the taxpayer identified an error, cite the contact note and specify the period, BAS labels and correction discussed.'
+  },
+  B: {
+    reasons: 'State which behaviour the evidence points to and what remains uncertain. Use “Unable to determine behaviour” where supported. An earlier refund revised to nil or a current reporting concern does not by itself establish behaviour.',
+    evidence: 'Record the prior case ID and actual outcome. Explain how the prior finding or any third-party indicator relates to this BAS. Distinguish unsubstantiated claims, no-enterprise findings and other adjustments.'
+  },
+  C: {
+    reasons: 'Record any reported effect on cash flow or business viability, including when funding is needed. Distinguish contact not attempted, unsuccessful contact and a discussion where no concern was raised. Silence leaves the impact unknown.',
+    evidence: 'Reference the contact note and record what the taxpayer or representative actually said. Cite any supporting financial records and explain what they show.'
+  },
+  D: {
+    reasons: 'Explain how likely it is that an incorrectly released refund could be recovered. Consider the amount, available assets or funding, existing debts and payment history. Include evidence supporting recovery as well as evidence of difficulty.',
+    evidence: 'Record the specific account, payment or funding facts behind the recovery assessment, with dates and references. If a reporting error has been confirmed, explain the evidence and amount separately from recoverability.'
+  },
+  E: {
+    reasons: 'Name the relationship, transaction or GST issue that makes verification complex and explain what needs to be resolved. If profiling found no complexity, record that position and revisit it when new evidence arrives.',
+    evidence: 'Reference the profiling note, taxpayer response or documents that establish the structure or technical issue. Record what remains unclear.'
+  },
+  F: {
+    reasons: 'Add the BAS lodgment date, the qualifying date if different and the date used for the worksheet. Explain any difference and record the verified notification milestone if relevant.',
+    evidence: 'Reference the account and lodgment history that supports the dates. Check the applicable procedure for the trigger before recording a Day 30 date.',
+    value: 'Enter the elapsed days since lodgment as at the date you are documenting. The worksheet records this number without calculating a retention or notification deadline.'
+  },
+  G: {
+    reasons: 'List verification already completed, such as profiling, BAS comparisons, prior case review or relevant third-party checks. Put planned work in a separate sentence if it explains a remaining gap.',
+    evidence: 'Use short dot points with the source, period, what was reviewed and what it showed. Cross-reference the relevant note or document ID.'
+  },
+  H: {
+    reasons: 'State whether the available information supports an assessment and what is still missing. An acknowledgement of error may leave the correct amount unknown. If the amount can be determined, identify any calculations or approvals still pending.',
+    evidence: 'Specify what was requested, when and what is outstanding. Distinguish information that has not been requested, has not arrived, or has arrived and is awaiting review.'
+  },
+  I: {
+    reasons: 'Compare like-for-like periods and figures. Briefly quantify relevant changes in BAS labels or differences with income-tax figures, and note possible timing or basis differences.',
+    evidence: 'Reference the BAS analyser, return and periods compared. If there is no comparable earlier BAS or return, record the limitation and what other comparison was possible.'
+  },
+  J: {
+    reasons: 'Use this row for a relevant matter that has not been covered elsewhere. If there is nothing further, you can record “No other relevant information identified”.',
+    evidence: 'Reference the supporting document or case note and explain how the matter affects the recommendation.'
+  },
+  RBA: {
+    reasons: 'Explain your reconciliation from the relevant account position to the surplus, including any relevant BAS still in received status. Account for debts or offsets as applicable and avoid counting posted amounts twice.',
+    evidence: 'Record the account figure and the date you checked it. If the displayed balance and due-and-payable figure differ, document which figure you used and verify it against the current procedure.',
+    value: 'Enter the reconciled surplus in AUD with cents where applicable. Use the amount supported by the account reconciliation.'
+  },
+  RET: {
+    reasons: 'State the recommendation and amount, if applicable. Weigh the evidence for and against retention, including financial impact, recovery prospects and remaining verification work. Support the recommendation with the facts most relevant to this case.',
+    evidence: 'Record the preparer details and date required by the current procedure. Check applicable authority, accreditation and approval limits. Record approval details only after approval is confirmed.'
+  }
+};
+
+const model = new Map();
+const steps = [{id: 'TOP', short: 'Worksheet details'}, ...rows];
+const nav = document.getElementById('steps');
+const panel = document.getElementById('panel');
+const back = document.getElementById('back');
+const next = document.getElementById('next');
+const position = document.getElementById('position');
+let current = 0;
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function addHelp(parent, title, text) {
+  const help = element('details', '', 'help');
+  help.append(element('summary', title), element('p', text));
+  parent.append(help);
+}
+
+function hasEntry(step) {
+  return [...model.keys()].some(key => key.startsWith(step.id + ':'));
+}
+
+function syncNavigation() {
+  steps.forEach((step, i) => {
+    const button = nav.children[i];
+    if (i === current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+    button.dataset.entered = String(hasEntry(step));
+  });
+  position.textContent = (current + 1) + ' of ' + steps.length;
+  back.disabled = current === 0;
+  next.textContent = current === steps.length - 1 ? 'Download .doc' : 'Next';
+}
+
+function record(key, value) {
+  if (value === true || (typeof value === 'string' && value.trim())) model.set(key, value);
+  else model.delete(key);
+  syncNavigation();
+}
+
+function checkbox(parent, key, title, extraClass = '') {
+  const label = element('label', '', 'checkbox ' + extraClass);
+  const input = element('input');
+  input.type = 'checkbox';
+  input.name = key;
+  input.checked = model.get(key) === true;
+  input.addEventListener('change', () => record(key, input.checked));
+  label.append(input, element('span', title));
+  parent.append(label);
+}
+
+function inputField(parent, key, title, multiline = false, tip = '') {
+  const label = element('label', title, 'field');
+  const input = element(multiline ? 'textarea' : 'input');
+  input.name = key;
+  input.value = model.get(key) || '';
+  input.spellcheck = multiline;
+  input.addEventListener('input', () => record(key, input.value));
+  label.append(input);
+  parent.append(label);
+  if (tip) addHelp(parent, 'Help with ' + title.toLowerCase(), tip);
+}
+
+function buildTop() {
+  const group = element('div', '', 'top-fields');
+  for (const [key, label] of fields) {
+    const field = element('div');
+    inputField(field, 'TOP:' + key, label, false, topTips[key]);
+    group.append(field);
+  }
+  const intro = element('div', '', 'intro');
+  intro.append(element('p', introduction));
+  const alert = element('p');
+  alert.append(element('strong', 'Alert '), document.createTextNode(alertText));
+  intro.append(alert);
+  panel.append(group, intro);
+  addHelp(panel, 'How to use the worksheet', 'These tips are based on the supplied training. Check the current approved procedure for retention, dates and authority. Consider each factor on its evidence, and update the worksheet as case facts change. Record concise reasons and exact references for the reviewer.');
+  panel.append(element('p', 'Entries stay in this tab until you close or reload it. Download the worksheet to keep a copy.', 'status'));
+}
+
+function buildFactor(row) {
+  const key = row.id + ':';
+  const tips = factorTips[row.id];
+  if (!row.closing) {
+    panel.append(element('p', row.factor, 'factor'));
+    checkbox(panel, key + 'est', 'Element established', 'established');
+    addHelp(panel, 'When to tick Element established', 'Tick only if the evidence available supports the element for this factor. If it is uncertain, unsupported or no option fits, leave the box clear and record what was considered and what is missing.');
+  }
+  const guidance = element('div', '', 'guide');
+  guidance.append(element('h3', 'Guidance'));
+  for (const line of row.guidance) guidance.append(element('p', line));
+  panel.append(guidance);
+  const columns = element('div', '', 'columns');
+  const reasons = element('section', '', 'group');
+  reasons.append(element('h3', 'Reasons and observations'));
+  addHelp(reasons, 'Help with reasons and observations', tips.reasons);
+  if (row.lead) reasons.append(element('p', row.lead, 'lead'));
+  (row.reasons || []).forEach((title, i) => checkbox(reasons, key + 'reason' + i, title));
+  if (row.value) inputField(reasons, key + 'value', row.value, false, tips.value);
+  if (row.reasonNote) reasons.append(element('p', row.reasonNote, 'note'));
+  inputField(reasons, key + 'reasonsText', row.id === 'RET' ? 'Recommendation and reasons' : 'Additional observations', true);
+  const evidence = element('section', '', 'group');
+  evidence.append(element('h3', 'Evidence'));
+  addHelp(evidence, 'Help with evidence and references', tips.evidence);
+  (row.evidence || []).forEach((title, i) => checkbox(evidence, key + 'evidence' + i, title));
+  if (row.evidenceNote) evidence.append(element('p', row.evidenceNote, 'note'));
+  inputField(evidence, key + 'evidenceText', 'Evidence comments and document references', true);
+  columns.append(reasons, evidence);
+  panel.append(columns);
+}
+
+function show(index, focus = true) {
+  current = index;
+  const step = steps[index];
+  const label = step.id === 'TOP' ? 'TOP' : step.closing ? 'Summary' : 'Factor ' + step.id;
+  const heading = element('h2', step.short);
+  heading.tabIndex = -1;
+  panel.replaceChildren(element('p', label, 'kicker'), heading);
+  if (index === 0) buildTop();
+  else buildFactor(step);
+  syncNavigation();
+  if (focus) {
+    window.scrollTo(0, 0);
+    heading.focus({preventScroll: true});
+  }
+}
+
+steps.forEach((step, index) => {
+  const button = element('button', '', 'step');
+  button.type = 'button';
+  const code = step.id === 'RET' ? 'Rec.' : step.id;
+  if (step.closing) button.setAttribute('aria-label', step.short);
+  button.append(element('span', code, 'step-code'), element('span', step.short, 'step-name'), element('span', '', 'step-dot'));
+  button.addEventListener('click', () => show(index));
+  nav.append(button);
+});
+
+document.getElementById('worksheet').addEventListener('submit', event => event.preventDefault());
+back.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => current === steps.length - 1 ? download() : show(current + 1));
+document.getElementById('download').addEventListener('click', download);
+show(0, false);
+
+const dimensions = {width: 16838, height: 11906, side: 550, top: 450};
+const columnWidths = [880, 2730, 3760, 3890, 4478];
+const columnNames = ['', 'Factor', 'Guidance', 'Reasons and observations', 'Evidence\n(reference to document and file)'];
+const minimumHeights = [3500, 3050, 1610, 3260, 1860, 1280, 2000, 2140, 2420, 900, 980, 1330];
+const slash = String.fromCharCode(92);
+
+function rtfText(value) {
+  let result = '';
+  // RTF Unicode escapes hold signed UTF-16 units, including surrogate pairs.
+  for (let i = 0; i < value.length; i++) {
+    const unit = value.charCodeAt(i);
+    const char = value[i];
+    if (char === slash || char === '{' || char === '}') result += slash + char;
+    else if (char === '\n') result += slash + 'line ';
+    else if (char === '\t') result += slash + 'tab ';
+    else if (unit >= 32 && unit < 127) result += char;
+    else if (unit >= 128) result += slash + 'u' + (unit > 32767 ? unit - 65536 : unit) + '?';
+  }
+  return result;
+}
+
+function rtfParagraph(text, options = {}) {
+  const { size = 20, colour = 1, bold = false, centered = false, after = 90 } = options;
+  const properties = ['pard', 'plain', 'f0', 'fs' + size, 'cf' + colour, 'sa' + after, 'sl233', 'slmult1'];
+  if (centered) properties.push('qc');
+  if (bold) properties.push('b');
+  return slash + properties.join(slash) + ' ' + rtfText(text) + slash + 'par\n';
+}
+
+function cellParagraph(text, options = {}) {
+  const {bold = false, colour = 1, centered = false} = options;
+  const properties = ['pard', 'plain', 'intbl', 'f0', 'fs20', 'cf' + colour, 'sa75', 'sl225', 'slmult1'];
+  if (centered) properties.push('qc');
+  if (bold) properties.push('b');
+  return slash + properties.join(slash) + ' ' + rtfText(text);
+}
+
+function rtfRow(cells, height, header = false, keepTogether = true) {
+  let edge = 0;
+  let definition = slash + ['trowd', 'trgaph100', 'trleft0', 'trrh' + height].join(slash);
+  if (header) definition += slash + 'trhdr';
+  if (keepTogether) definition += slash + 'trkeep';
+  for (const width of columnWidths) {
+    edge += width;
+    const border = ['t', 'l', 'b', 'r'].map(side => 'clbrdr' + side + slash + 'brdrs' + slash + 'brdrw10' + slash + 'brdrcf2');
+    const cell = ['clvertalt', ...border];
+    if (header) cell.push('clcbpat2');
+    cell.push('cellx' + edge);
+    definition += slash + cell.join(slash);
+  }
+  return definition + '\n' + cells.map(items => {
+    const paragraphs = items.length ? items : [cellParagraph('')];
+    return paragraphs.join(slash + 'par\n') + slash + 'cell\n';
+  }).join('') + slash + 'row\n';
+}
+
+function rtfCheckbox(key, label) {
+  const mark = model.get(key) === true ? '☒' : '☐';
+  return cellParagraph(mark + ' ' + label);
+}
+
+function appendEntry(paragraphs, key) {
+  const value = model.get(key);
+  if (value) paragraphs.push(cellParagraph(value, {colour: 6}));
+}
+
+function rtfFactor(row, index) {
+  const key = row.id + ':';
+  const factor = [cellParagraph(row.factor)];
+  if (!row.closing) factor.push(rtfCheckbox(key + 'est', 'Element established'));
+  const guidance = row.guidance.map(item => cellParagraph(item));
+  const reasons = [];
+  if (row.lead) reasons.push(cellParagraph(row.lead));
+  (row.reasons || []).forEach((item, i) => reasons.push(rtfCheckbox(key + 'reason' + i, item)));
+  if (row.id === 'F') {
+    const days = model.get(key + 'value');
+    reasons.push(cellParagraph((days || 'X') + ' days since lodgment', {colour: days ? 6 : 5}));
+  }
+  if (row.id === 'RBA') appendEntry(reasons, key + 'value');
+  if (row.reasonNote) reasons.push(cellParagraph(row.reasonNote, {bold: true}));
+  appendEntry(reasons, key + 'reasonsText');
+  const evidence = (row.evidence || []).map((item, i) => rtfCheckbox(key + 'evidence' + i, item));
+  if (row.evidenceNote) evidence.push(cellParagraph(row.evidenceNote, {bold: true}));
+  appendEntry(evidence, key + 'evidenceText');
+  const shortEntries = ['reasonsText', 'evidenceText'].every(field => {
+    const value = model.get(key + field) || '';
+    return value.length < 750 && value.split('\n').length < 12;
+  });
+  return rtfRow([[cellParagraph(row.closing ? '' : row.id, {bold: true})], factor, guidance, reasons, evidence], minimumHeights[index], false, shortEntries);
+}
+
+function buildRtf() {
+  const {width, height, side, top} = dimensions;
+  const colourTable = [
+    'red0\\green0\\blue0', 'red70\\green161\\blue179', 'red255\\green255\\blue255',
+    'red157\\green76\\blue105', 'red185\\green35\\blue46', 'red16\\green73\\blue101',
+    'red101\\green101\\blue101'
+  ];
+  const setup = ['rtf1', 'ansi', 'ansicpg1252', 'deff0', 'uc1', 'deflang3081', 'viewkind4',
+    'landscape', 'paperw' + width, 'paperh' + height, 'margl' + side, 'margr' + side,
+    'margt' + top, 'margb' + top].map(item => slash + item).join('');
+  let output = '{' + setup + '\n';
+  output += '{' + slash + 'fonttbl{' + slash + 'f0' + slash + 'fswiss Arial;}}\n';
+  output += '{' + slash + 'colortbl;' + colourTable.map(colour => slash + colour + ';').join('') + '}\n';
+  output += rtfParagraph('OFFICIAL', {size: 18, colour: 4, centered: true, after: 0});
+  output += rtfParagraph('10 Factor Worksheet', {size: 22, colour: 7, bold: true, after: 230});
+  for (const [key, label] of fields) {
+    output += rtfParagraph(label + '   :   ' + (model.get('TOP:' + key) || ''), {size: 24, bold: true, after: 0});
+  }
+  output += rtfParagraph('', {after: 25});
+  output += rtfParagraph(introduction, {after: 200});
+  output += rtfParagraph('INITIAL EXAMINATION OF FACTS AND EVIDENCE', {size: 22, bold: true, after: 170});
+  output += rtfParagraph('Alert: ' + alertText, {size: 22, after: 160});
+  const header = columnNames.map(title => [cellParagraph(title, {bold: true, colour: 3, centered: true})]);
+  output += rtfRow(header, 480, true);
+  rows.forEach((row, i) => { output += rtfFactor(row, i); });
+  return output + slash + 'pard' + slash + 'plain' + slash + 'fs2' + slash + 'sa0' + slash + 'sb0' + slash + 'par}';
+}
+
+function downloadFilename(date = new Date()) {
+  const stamp = String(date.getFullYear()).padStart(4, '0')
+    + String(date.getMonth() + 1).padStart(2, '0')
+    + String(date.getDate()).padStart(2, '0');
+  const entity = (model.get('TOP:entity') || '')
+    .replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g, '-')
+    .trim()
+    .replace(/[. ]+$/, '');
+  return stamp + '_10FW_' + (entity || 'Unnamed client') + '.doc';
+}
+
+function download() {
+  const file = new Blob([buildRtf()], {type: 'application/msword'});
+  const link = element('a');
+  link.href = URL.createObjectURL(file);
+  link.download = downloadFilename();
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+</script>
+</body>
+</html>
